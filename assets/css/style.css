@@ -1649,62 +1649,6 @@ html[data-theme="dark"] .contact-icon {
 /* =========================================
    18. Research Image Grid
    ========================================= */
-.image-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.image-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
-}
-
-.image-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--border-strong);
-}
-
-.image-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: contain;
-  background: #ffffff;
-  border-bottom: 1px solid var(--border);
-  padding: 0.6rem;
-}
-
-.image-card-caption {
-  padding: 1rem 1.1rem;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-  flex: 1;
-}
-
-.image-card-caption strong {
-  color: var(--theme-primary);
-  display: block;
-  margin-bottom: 0.3rem;
-  font-weight: 600;
-}
-
-html[data-theme="dark"] .image-card-caption strong {
-  color: #e2e8f0;
-}
-
-html[data-theme="dark"] .image-card-caption {
-  color: var(--text-muted);
-}
-
 /* =========================================
    19. 404 Page
    ========================================= */
@@ -2435,40 +2379,6 @@ html[data-theme="dark"] .pub-status-badge.prep {
   margin-top: 2.5rem;
 }
 
-/* Focus area grid (research page, 2-col) */
-.focus-area-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-@media (max-width: 640px) {
-  .focus-area-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Focus area card (research page) */
-.focus-area-card {
-  padding: 1rem;
-  background: var(--bg-soft);
-  border-radius: 8px;
-  border-left: 3px solid var(--accent);
-}
-
-.focus-area-title {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.9rem;
-}
-
-.focus-area-desc {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-
 /* Connect online list (contact page) */
 .connect-list {
   display: flex;
@@ -2765,27 +2675,333 @@ html[data-theme="dark"] .display-title {
   line-height: 1.6;
 }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+
+/* Research projects: question → contribution → finding */
+.project {
+  scroll-margin-top: 5rem;
 }
 
-.project-grid .card {
-  margin-bottom: 0;
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
-.figure-label {
-  margin: 2rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+.card .project-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+}
+
+/* Plain-text status labels (not button-like) */
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.status--accepted { color: #2f6b4f; }
+.status--submitted,
+.status--prep { color: var(--text-muted); }
+
+html[data-theme="dark"] .status--accepted { color: #8fd1ac; }
+
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.project-facts {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.project-facts dt {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.project-facts dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.project-finding {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+}
+
+.project-finding dt {
+  color: var(--accent);
+}
+
+.project-finding dd {
+  color: var(--text);
+}
+
+/* Figures */
+.project-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.research-figure {
+  margin: 0;
+}
+
+.figure-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.figure-zoom:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.figure-zoom:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.figure-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.figure-zoom-hint {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(19, 28, 46, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast);
+}
+
+.figure-zoom:hover .figure-zoom-hint,
+.figure-zoom:focus-visible .figure-zoom-hint {
+  opacity: 1;
+}
+
+.research-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.research-figure figcaption strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.research-figure figcaption a {
+  white-space: nowrap;
+}
+
+.project-next {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.project-next .status {
+  margin-right: 0.5rem;
+}
+
+.project-methods {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.project-methods span,
+.toolkit dt {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.research-section .image-grid {
-  margin-top: 0.9rem;
+.project-methods span {
+  margin-right: 0.5rem;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+}
+
+.project-links a {
+  font-weight: 500;
+}
+
+.project-links i {
+  margin-right: 0.3rem;
+  font-size: 0.8em;
+}
+
+/* Toolkit */
+.toolkit {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.toolkit > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.toolkit dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .project-body,
+  .project-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolkit > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .card.project {
+    padding: 1.25rem 1.1rem;
+  }
+}
+
+/* Figure lightbox */
+.lightbox {
+  margin: auto;
+  width: min(1100px, 94vw);
+  max-height: 94vh;
+  padding: 1rem 1rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-lift);
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 12, 20, 0.78);
+}
+
+.lightbox-img {
+  display: block;
+  width: 100%;
+  max-height: calc(94vh - 7rem);
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.lightbox-caption {
+  margin: 0.8rem 2.5rem 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.lightbox-caption strong {
+  color: var(--text);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(19, 28, 46, 0.75);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightboxIn 0.18s ease-out;
+  }
+
+  @keyframes lightboxIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@media print {
+  .figure-zoom-hint,
+  .research-nav,
+  .lightbox {
+    display: none !important;
+  }
+
+  .project,
+  .research-figure {
+    break-inside: avoid;
+  }
+}

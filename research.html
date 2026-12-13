@@ -13,8 +13,8 @@
   <meta property="og:title" content="Research | Matthias Dogbatsey" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://mdogbatsey.github.io/research.html" />
-  <meta property="og:description" content="High-order numerical schemes, biomolecular solvation, and mathematical epidemiology." />
-  <meta property="og:image" content="https://mdogbatsey.github.io/assets/img/headshot.jpg" />
+  <meta property="og:description" content="Numerical methods for nonlinear PDEs, biomolecular solvation, and compartmental models of how behaviors and diseases spread." />
+  <meta property="og:image" content="https://mdogbatsey.github.io/assets/img/research/451c.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@mdogbatsey" />
   <link rel="canonical" href="https://mdogbatsey.github.io/research.html" />
@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/lightbox.js"></script>
 </head>
 
 <body class="page" data-page="research">
@@ -63,277 +64,339 @@
       <div class="container">
         <div class="page-head">
           <h1 class="display-title">Computation for science</h1>
-          <p class="lead">Numerical methods for PDEs in computational biophysics, and compartmental models of
-            transmission and control.</p>
-        </div>
-
-        <!-- Overview -->
-        <div class="card">
-          <h2 class="card-heading">Focus Areas</h2>
-          <p>
-            I develop and implement numerical methods for multidimensional partial differential equations: finite
-            difference schemes, Matched Interface and Boundary (MIB) methods, and finite element methods, run on
-            high-performance computing platforms. The applications are in drug design and protein engineering.
-          </p>
-          <p>
-            A separate part of my work uses compartmental dynamical systems, where the questions are about thresholds
-            and control: what the reproduction number is, whether the endemic equilibrium is stable, and which
-            intervention strategy is worth what it costs.
-          </p>
-          <div class="focus-area-grid">
-            <div class="focus-area-card">
-              <strong class="focus-area-title">Mathematical Biology</strong>
-              <span class="focus-area-desc">Implicit solvation models, biomolecular solvation analysis, ensemble
-                averaged electrostatics, PDE modeling of molecular surfaces.</span>
-            </div>
-            <div class="focus-area-card">
-              <strong class="focus-area-title">Scientific Computing</strong>
-              <span class="focus-area-desc">Electrostatic analysis, material interface problems, biomolecular
-                simulations on HPC platforms.</span>
-            </div>
-            <div class="focus-area-card">
-              <strong class="focus-area-title">Numerical Methods for PDEs</strong>
-              <span class="focus-area-desc">Matched Interface and Boundary (MIB) method, Alternating Direction Implicit
-                (ADI) methods.</span>
-            </div>
-            <div class="focus-area-card">
-              <strong class="focus-area-title">Mathematical Epidemiology</strong>
-              <span class="focus-area-desc">Compartmental transmission models, reproduction numbers via the
-                next-generation matrix, stability and bifurcation analysis, optimal control and cost-effectiveness of
-                intervention strategies.</span>
-            </div>
-          </div>
+          <p class="lead">I develop numerical methods for nonlinear partial differential equations and use them to
+            compute the electrostatics and solvation energies of proteins. I also build compartmental models of how
+            behaviors and diseases spread, and analyze which interventions control them.</p>
         </div>
 
         <!-- Section jump links -->
         <nav class="research-nav" aria-label="Research sections">
-          <a href="#solvation"><span class="index-num">01</span> Solvation &amp; Numerical Methods</a>
-          <a href="#epidemiology"><span class="index-num">02</span> Mathematical Epidemiology</a>
-          <a href="#tools"><span class="index-num">03</span> Computational Tools</a>
+          <a href="#solvation"><span class="index-num">01</span> Numerical Methods &amp; Biomolecular Solvation</a>
+          <a href="#epidemiology"><span class="index-num">02</span> Epidemiology &amp; Social Dynamics</a>
+          <a href="#tools"><span class="index-num">03</span> Computational Toolkit</a>
         </nav>
 
-        <!-- 01 · Solvation & Numerical Methods -->
+        <!-- 01 · Numerical Methods & Biomolecular Solvation -->
         <div class="research-section" id="solvation">
           <div class="research-section-head">
             <span class="index-num">01</span>
-            <h2 class="section-heading">Solvation &amp; Numerical Methods</h2>
-            <p class="research-section-lead">PDE solvers for biomolecular electrostatics: the models, the schemes
-              behind them, and what they produce.</p>
+            <h2 class="section-heading">Numerical Methods &amp; Biomolecular Solvation</h2>
+            <p class="research-section-lead">How a protein interacts with the water around it is governed by coupled,
+              highly nonlinear PDEs. I design finite-difference solvers for these equations and the implicit solvent
+              models built on them, for applications in drug design and protein engineering.</p>
           </div>
 
-        <div class="project-grid">
-          <div class="card">
-            <h3>Biomolecular Solvation</h3>
-            <p>Developing a <strong>Variational Implicit Solvation Model</strong> incorporating Size-Modified
-              Poisson-Boltzmann (SMPB) theory, diffuse interface approaches, and ensemble averaged electrostatics for
-              accurate free energy calculations in drug design and protein engineering.</p>
-            <div class="pill-row" style="margin-top: 1rem;">
-              <span class="pill">Poisson-Boltzmann</span>
-              <span class="pill">Free Energy</span>
-              <span class="pill">Protein Engineering</span>
+          <!-- Project: 3D p-Laplace -->
+          <article class="card project" id="project-plaplace">
+            <p class="project-meta"><span class="status status--published">Published</span>
+              <span>Journal of Computational and Applied Mathematics, 2026</span></p>
+            <h3 class="project-title">Solving the 3D p-Laplace equation for molecular surfaces</h3>
+            <div class="project-body">
+              <dl class="project-facts">
+                <div>
+                  <dt>Question</dt>
+                  <dd>Can the p-Laplace equation, which generates smooth molecular surfaces in solvation models, be
+                    solved efficiently enough in three dimensions to use on real proteins?</dd>
+                </div>
+                <div>
+                  <dt>Why it is hard</dt>
+                  <dd>The equation is nonlinear and degenerate. Earlier numerical work mostly treated two dimensions
+                    and p &ge; 2, while molecular surfaces need p &isin; [1, 2) in 3D.</dd>
+                </div>
+                <div>
+                  <dt>Contribution</dt>
+                  <dd>The first comprehensive study of the 3D case for p &isin; [1, 2): Picard iteration,
+                    Crank&ndash;Nicolson and ADI finite-difference schemes, with numerical evidence that the
+                    pseudo-time parabolic solution converges to the elliptic one.</dd>
+                </div>
+                <div class="project-finding">
+                  <dt>Key finding</dt>
+                  <dd>On a benchmark of 23 proteins (519 to 2,809 atoms), the <strong>ADI scheme was about twice as
+                    fast</strong> as Crank&ndash;Nicolson and Picard iteration, with comparable accuracy.</dd>
+                </div>
+              </dl>
+              <figure class="research-figure project-feature">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <picture>
+                    <source srcset="assets/img/research/cpu-all3.webp" type="image/webp" />
+                    <img src="assets/img/research/cpu-all3.png"
+                      alt="Log-log plot of CPU time against number of atoms for 23 proteins. The ADI line lies below the Crank-Nicolson and Picard iteration lines at every size."
+                      width="1200" height="900" loading="lazy" />
+                  </picture>
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>ADI is the fastest at every protein size</strong>
+                  CPU time to compute the surface profile against the number of atoms, for 23 proteins.
+                  <a href="files/jcam26.pdf#page=17" target="_blank" rel="noopener">Fig. 11 in the paper</a>
+                </figcaption>
+              </figure>
             </div>
-            <p style="margin-top: 0.85rem; font-size: 0.85rem;">
-              <a href="publications.html#pub-aml26">Related publication: On calculating polar solvation energy
-                of nonrigid proteins in the Poisson-Boltzmann theory (Applied Mathematics Letters, 2027) →</a>
-            </p>
-            <p style="margin-top: 0.4rem; font-size: 0.85rem;">
-              <a href="publications.html#pub-jcc26">Related publication: A diffuse-interface variational implicit
-                solvation model with the size-modified Poisson-Boltzmann equation (Journal of Computational Chemistry,
-                accepted) →</a>
-            </p>
-          </div>
 
-          <div class="card">
-            <h3>High-Order Numerical Schemes</h3>
-            <p>Developing robust solvers for interface problems and stiff systems, with focus on three-dimensional
-              p-Laplace equations using finite difference methods, efficient ADI time-stepping for parabolic equations,
-              and MIB methods for complex geometry in solvation models.</p>
-            <div class="pill-row" style="margin-top: 1rem;">
-              <span class="pill">p-Laplace</span>
-              <span class="pill">ADI Methods</span>
-              <span class="pill">MIB Method</span>
+            <div class="project-figures">
+              <figure class="research-figure">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <picture>
+                    <source srcset="assets/img/research/diatom-pm.webp" type="image/webp" />
+                    <img src="assets/img/research/diatom-pm.png"
+                      alt="Four molecular surfaces of a two-atom system generated with p-Laplace exponents 2.00, 1.33, 1.20 and 1.00. The neck between the two atoms fills in as the exponent decreases."
+                      width="1200" height="900" loading="lazy" />
+                  </picture>
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>How the exponent shapes the surface</strong>
+                  Isosurfaces of a diatom system as p<sub>m</sub> goes from 2 to 1. As p<sub>m</sub> &rarr; 1, surface
+                  area and enclosed volume converge to the reference values.
+                  <a href="files/jcam26.pdf#page=13" target="_blank" rel="noopener">Fig. 7 in the paper</a>
+                </figcaption>
+              </figure>
+              <figure class="research-figure">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <picture>
+                    <source srcset="assets/img/research/451c.webp" type="image/webp" />
+                    <img src="assets/img/research/451c.png"
+                      alt="Molecular surface of protein 451c colored red, white and blue by electrostatic potential."
+                      width="1024" height="1024" loading="lazy" />
+                  </picture>
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>Electrostatic potential of protein 451c</strong>
+                  Surface potential mapped onto the surface generated by the ADI scheme (p<sub>m</sub> = 1.2).
+                  Rendered in VMD.
+                  <a href="files/jcam26.pdf#page=18" target="_blank" rel="noopener">Fig. 13 in the paper</a>
+                </figcaption>
+              </figure>
             </div>
-            <p style="margin-top: 0.85rem; font-size: 0.85rem;">
-              <a href="publications.html#pub-jcam26">Related paper: Numerical solution to the three-dimensional
-                p-Laplace equation (JCAM, 2026) →</a>
+
+            <p class="project-methods"><span>Methods</span> Finite differences &middot; ADI &middot;
+              Crank&ndash;Nicolson &middot; Picard iteration &middot; Poisson&ndash;Boltzmann</p>
+            <p class="project-links">
+              <a href="files/jcam26.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>
+              <a href="https://doi.org/10.1016/j.cam.2025.117270" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
+              <a href="publications.html#pub-jcam26"><i class="fas fa-quote-right" aria-hidden="true"></i> Abstract &amp; BibTeX</a>
             </p>
-          </div>
+          </article>
+
+          <!-- Project: nonrigid proteins -->
+          <article class="card project" id="project-nonrigid">
+            <p class="project-meta"><span class="status status--published">Published</span>
+              <span>Applied Mathematics Letters, 2027</span></p>
+            <h3 class="project-title">Polar solvation energy of proteins that change shape</h3>
+            <dl class="project-facts">
+              <div>
+                <dt>Question</dt>
+                <dd>A protein's structure changes when it moves from vacuum into water. How should its polar solvation
+                  energy be computed when the two structures differ?</dd>
+              </div>
+              <div>
+                <dt>Why it is hard</dt>
+                <dd>Standard Poisson&ndash;Boltzmann calculations assume one rigid structure. With two different
+                  structures, the self-energies of the point charges no longer cancel and swamp the result.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>A generalized Poisson&ndash;Boltzmann framework that admits different structures in the two
+                  phases. In regularized models the self-energies cancel analytically; for non-regularized solvers such
+                  as APBS and DelPhi, a thermodynamic cycle with a Coulombic correction in vacuum does the same job.</dd>
+              </div>
+              <div class="project-finding">
+                <dt>Key finding</dt>
+                <dd>Validated on a perturbed two-atom system and a diverse set of proteins, the framework is
+                  <strong>accurate and robust regardless of the PB model or solver</strong>, sharp- or
+                  diffuse-interface, and reduces to the usual polar solvation energy when the structures
+                  coincide.</dd>
+              </div>
+            </dl>
+            <p class="project-methods"><span>Methods</span> Poisson&ndash;Boltzmann theory &middot; Green's function
+              regularization &middot; thermodynamic cycles &middot; APBS &middot; DelPhi</p>
+            <p class="project-links">
+              <a href="files/aml26.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>
+              <a href="https://doi.org/10.1016/j.aml.2026.110196" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
+              <a href="https://arxiv.org/abs/2608.02525" target="_blank" rel="noopener"><i class="fas fa-archive" aria-hidden="true"></i> arXiv</a>
+              <a href="publications.html#pub-aml26"><i class="fas fa-quote-right" aria-hidden="true"></i> Abstract &amp; BibTeX</a>
+            </p>
+          </article>
+
+          <!-- Project: VISM -->
+          <article class="card project" id="project-vism">
+            <p class="project-meta"><span class="status status--accepted">Accepted</span>
+              <span>Journal of Computational Chemistry</span></p>
+            <h3 class="project-title">A diffuse-interface variational implicit solvation model</h3>
+            <dl class="project-facts">
+              <div>
+                <dt>Question</dt>
+                <dd>Can a variational implicit solvation model capture finite ion size and the Stern layer that forms
+                  around a solute?</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>A diffuse-interface variational implicit solvation model coupled to the size-modified
+                  Poisson&ndash;Boltzmann equation: its formulation, a numerical method to compute it, and a study of
+                  Stern-layer formation.</dd>
+              </div>
+            </dl>
+            <p class="project-next"><span class="status status--prep">In preparation</span>
+              A regularized variational implicit solvent model with singularity screening.</p>
+            <p class="project-methods"><span>Methods</span> Variational implicit solvation &middot; size-modified
+              Poisson&ndash;Boltzmann &middot; diffuse interfaces &middot; Matched Interface and Boundary (MIB)</p>
+            <p class="project-links">
+              <a href="publications.html#pub-jcc26"><i class="fas fa-quote-right" aria-hidden="true"></i> Publication entry</a>
+            </p>
+          </article>
         </div>
 
-
-          <h3 class="figure-label">Selected visualizations</h3>
-          <div class="image-grid">
-          <div class="image-card">
-            <picture>
-              <source srcset="assets/img/research/451c.webp" type="image/webp" />
-              <img src="assets/img/research/451c.png" alt="Electrostatic potential of protein 451c" width="800"
-                height="600" loading="lazy" />
-            </picture>
-            <div class="image-card-caption">
-              <strong>Electrostatic Analysis</strong>
-              Electrostatic surface potential of protein 451c (PDB ID) mapped onto surface generated after solving the
-              p-Laplace equation (p = 1.2). Visualized in VMD.
-            </div>
-          </div>
-          <div class="image-card">
-            <picture>
-              <source srcset="assets/img/research/diatom-pm.webp" type="image/webp" />
-              <img src="assets/img/research/diatom-pm.png"
-                alt="Diatom molecular surfaces generated with p-Laplace exponents 2.00, 1.33, 1.20 and 1.00" width="800"
-                height="600" loading="lazy" />
-            </picture>
-            <div class="image-card-caption">
-              <strong>Molecular Surfaces from the p-Laplacian</strong>
-              Isosurfaces of a diatom system as the exponent p<sub>m</sub> goes from 2 to 1. As p<sub>m</sub> approaches 1,
-              surface area and enclosed volume converge to the reference values.
-              <a href="https://doi.org/10.1016/j.cam.2025.117270" target="_blank" rel="noopener"
-                aria-label="View paper: Molecular Surfaces from the p-Laplacian (J. Comput. Appl. Math., opens in new tab)"
-                style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
-            </div>
-          </div>
-          <div class="image-card">
-            <picture>
-              <source srcset="assets/img/research/cpu-all3.webp" type="image/webp" />
-              <img src="assets/img/research/cpu-all3.png"
-                alt="CPU time against number of atoms for Picard iteration, ADI and Crank-Nicolson" width="800"
-                height="600" loading="lazy" />
-            </picture>
-            <div class="image-card-caption">
-              <strong>Numerical Scheme Efficiency</strong>
-              CPU time for ADI, Crank-Nicolson, and Picard iteration on the p-Laplace equation across 23 proteins.
-              ADI is the fastest of the three at every problem size.
-              <a href="https://doi.org/10.1016/j.cam.2025.117270" target="_blank" rel="noopener"
-                aria-label="View paper: Numerical Scheme Efficiency (J. Comput. Appl. Math., opens in new tab)"
-                style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        <!-- 02 · Mathematical Epidemiology -->
+        <!-- 02 · Epidemiology & Social Dynamics -->
         <div class="research-section" id="epidemiology">
           <div class="research-section-head">
             <span class="index-num">02</span>
-            <h2 class="section-heading">Mathematical Epidemiology</h2>
-            <p class="research-section-lead">Compartmental models of transmission, their thresholds, and the cost of
-              controlling them.</p>
+            <h2 class="section-heading">Mathematical Epidemiology &amp; Social Dynamics</h2>
+            <p class="research-section-lead">I use compartmental ODE models to study how behaviors and diseases spread
+              through a population: reproduction numbers from the next-generation matrix, equilibrium and stability
+              analysis, backward bifurcation, then optimal control and cost-effectiveness to rank interventions. My
+              published work so far treats crime as a contagion; I am now extending these tools to infectious
+              disease.</p>
           </div>
 
-        <div class="card">
-          <h3>Transmission Dynamics</h3>
-          <p>
-            I build and analyze <strong>nonlinear compartmental models</strong> of spread through a structured
-            population. The analysis follows a familiar course: positivity and boundedness of solutions, the
-            reproduction number from the <strong>next-generation matrix</strong>, then the disease-free and endemic
-            equilibria and their local and global stability, usually by Lyapunov arguments. I also check for
-            <strong>backward bifurcation</strong>, since where it occurs, pushing the reproduction number below one is
-            no longer enough to eliminate the disease. <strong>Optimal control</strong> and
-            <strong>cost-effectiveness analysis</strong> come last, to rank the candidate interventions.
-          </p>
+          <!-- Project: crime dynamics -->
+          <article class="card project" id="project-crime">
+            <p class="project-meta"><span class="status status--published">Published</span>
+              <span>Frontiers in Applied Mathematics and Statistics, 2023</span></p>
+            <h3 class="project-title">Curtailing the spread of crime with education programs</h3>
+            <div class="project-body">
+              <dl class="project-facts">
+                <div>
+                  <dt>Question</dt>
+                  <dd>If crime spreads through a community like an infection, how effective, and how widely adopted,
+                    must an education program be to bring it under control?</dd>
+                </div>
+                <div>
+                  <dt>Contribution</dt>
+                  <dd>A nonlinear ODE model with education programs as the intervention. The crime-free equilibrium is
+                    globally asymptotically stable when the effective reproduction number R<sub>E</sub> is below one.
+                    The model is fitted to Illinois data from July 2021 to June 2022.</dd>
+                </div>
+                <div class="project-finding">
+                  <dt>Key findings</dt>
+                  <dd>Holding R<sub>E</sub> below one requires <strong>both program efficacy and compliance above
+                    95%</strong>; if both fall to around 20%, R<sub>E</sub> rises to 14 or more. Sensitivity analysis
+                    identifies the <strong>community contact rate</strong> of criminally active individuals as the
+                    main driver.</dd>
+                </div>
+              </dl>
+              <figure class="research-figure project-feature">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <picture>
+                    <source srcset="assets/img/research/re-contour.webp" type="image/webp" />
+                    <img src="assets/img/research/re-contour.png"
+                      alt="Contour plot of the effective reproduction number against intervention efficacy and compliance rate. Values fall below one only in the corner where both are close to 100 percent."
+                      width="1200" height="900" loading="lazy" />
+                  </picture>
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>Efficacy and compliance must both be high</strong>
+                  R<sub>E</sub> as a function of intervention efficacy (&epsilon;) and compliance rate (&eta;).
+                  <a href="files/fams24.pdf#page=9" target="_blank" rel="noopener">Fig. 6 in the paper</a>
+                </figcaption>
+              </figure>
+            </div>
 
-          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Methods</h4>
-          <div class="pill-row">
-            <span class="pill">Compartmental ODE Models</span>
-            <span class="pill">Next-Generation Matrix</span>
-            <span class="pill">Reproduction Number</span>
-            <span class="pill">Equilibrium &amp; Stability Analysis</span>
-            <span class="pill">Backward Bifurcation</span>
-            <span class="pill">Optimal Control</span>
-            <span class="pill">Cost-Effectiveness Analysis</span>
-            <span class="pill">Sensitivity Analysis</span>
-          </div>
+            <div class="project-figures">
+              <figure class="research-figure">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <img src="assets/img/research/crime.svg"
+                    alt="Flow diagram of the crime model with susceptible, criminally active, imprisoned and reformed compartments, and the rates of transfer between them."
+                    width="800" height="600" loading="lazy" />
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>Model structure</strong>
+                  Susceptible, criminally active, imprisoned and reformed compartments, with the rates of transfer between them.
+                  <a href="files/fams24.pdf#page=3" target="_blank" rel="noopener">Fig. 1 in the paper</a>
+                </figcaption>
+              </figure>
+              <figure class="research-figure">
+                <button type="button" class="figure-zoom">
+                  <span class="visually-hidden">Enlarge figure: </span>
+                  <picture>
+                    <source srcset="assets/img/research/prcc.webp" type="image/webp" />
+                    <img src="assets/img/research/prcc.png"
+                      alt="Bar chart of partial rank correlation coefficients for ten model parameters. The community contact rate beta c has the largest coefficient in magnitude, about minus 0.9, followed by the desistance rate tau at about 0.8."
+                      width="1200" height="900" loading="lazy" />
+                  </picture>
+                  <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                </button>
+                <figcaption>
+                  <strong>Which parameters drive crime?</strong>
+                  Partial rank correlation coefficients from Latin Hypercube Sampling.
+                  <a href="files/fams24.pdf#page=9" target="_blank" rel="noopener">Fig. 5 in the paper</a>
+                </figcaption>
+              </figure>
+            </div>
 
-          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Related work</h4>
-          <ul class="simple-list" style="font-size: 0.88rem;">
-            <li>
-              <a href="publications.html#pub-fams23">Curtailing crime dynamics: A mathematical approach</a>
-            </li>
-            <li>
-              <a href="publications.html#pub-fear-submitted">Optimal Control and Cost-Effectiveness Analysis of
-                Fear in Crime Dynamics</a> &mdash; submitted (2026).
-            </li>
-          </ul>
+            <p class="project-next"><span class="status status--submitted">Submitted</span>
+              <a href="publications.html#pub-fear-submitted">Optimal control and cost-effectiveness analysis of fear in
+                crime dynamics</a>, which adds time-dependent controls and ranks intervention strategies by cost.</p>
+            <p class="project-methods"><span>Methods</span> Compartmental ODE models &middot; next-generation matrix
+              &middot; Lyapunov stability &middot; data fitting &middot; PRCC sensitivity analysis &middot; optimal
+              control</p>
+            <p class="project-links">
+              <a href="files/fams24.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>
+              <a href="https://doi.org/10.3389/fams.2022.1086745" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
+              <a href="publications.html#pub-fams23"><i class="fas fa-quote-right" aria-hidden="true"></i> Abstract &amp; BibTeX</a>
+            </p>
+          </article>
         </div>
 
-
-          <h3 class="figure-label">Selected visualizations</h3>
-          <div class="image-grid">
-          <div class="image-card">
-            <img src="assets/img/research/crime.svg" alt="Flow diagram of the crime dynamics model" width="800"
-              height="600" loading="lazy" />
-            <div class="image-card-caption">
-              <strong>Compartmental Transmission Model</strong>
-              Flow diagram for the crime dynamics model, showing how intervention strategies change the transfer
-              rates between compartments.
-              <a href="https://doi.org/10.3389/fams.2022.1086745" target="_blank" rel="noopener"
-                aria-label="View paper: Compartmental Transmission Model (Front. Appl. Math. Stat., opens in new tab)"
-                style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
-            </div>
-          </div>
-          <div class="image-card">
-            <picture>
-              <source srcset="assets/img/research/re-contour.webp" type="image/webp" />
-              <img src="assets/img/research/re-contour.png"
-                alt="Contour plot of the effective reproduction number against intervention efficacy and compliance rate"
-                width="800" height="600" loading="lazy" />
-            </picture>
-            <div class="image-card-caption">
-              <strong>Reproduction Number Under Control</strong>
-              The effective reproduction number R<sub>E</sub> as a function of intervention efficacy (ε) and
-              compliance rate (η). Both have to be high before R<sub>E</sub> falls substantially.
-              <a href="https://doi.org/10.3389/fams.2022.1086745" target="_blank" rel="noopener"
-                aria-label="View paper: Reproduction Number Under Control (Front. Appl. Math. Stat., opens in new tab)"
-                style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
-            </div>
-          </div>
-          <div class="image-card">
-            <picture>
-              <source srcset="assets/img/research/prcc.webp" type="image/webp" />
-              <img src="assets/img/research/prcc.png"
-                alt="Bar chart of partial rank correlation coefficients for the crime model parameters" width="800"
-                height="600" loading="lazy" />
-            </picture>
-            <div class="image-card-caption">
-              <strong>Global Sensitivity Analysis</strong>
-              Partial rank correlation coefficients (PRCCs) from Latin Hypercube Sampling, ranking how strongly each
-              parameter drives the criminal population.
-              <a href="https://doi.org/10.3389/fams.2022.1086745" target="_blank" rel="noopener"
-                aria-label="View paper: Global Sensitivity Analysis (Front. Appl. Math. Stat., opens in new tab)"
-                style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
-            </div>
-          </div>
-          </div>
-
-        </div>
-
-        <!-- 03 · Computational Tools -->
+        <!-- 03 · Computational Toolkit -->
         <div class="research-section" id="tools">
           <div class="research-section-head">
             <span class="index-num">03</span>
-            <h2 class="section-heading">Computational Tools</h2>
+            <h2 class="section-heading">Computational Toolkit</h2>
           </div>
-        <div class="card">
-          <h3>Languages, Software &amp; Methods</h3>
-          <div class="pill-row">
-            <span class="pill">FORTRAN</span>
-            <span class="pill">MATLAB</span>
-            <span class="pill">Python</span>
-            <span class="pill">R</span>
-            <span class="pill">APBS</span>
-            <span class="pill">DelPhi</span>
-            <span class="pill">VMD</span>
-            <span class="pill">HPC / Slurm</span>
-            <span class="pill">Finite Difference Methods</span>
-            <span class="pill">Variational Implicit Solvent Models</span>
-            <span class="pill">Matched Interface and Boundary</span>
+          <div class="card">
+            <dl class="toolkit">
+              <div>
+                <dt>Programming</dt>
+                <dd>Fortran, MATLAB, Python, R</dd>
+              </div>
+              <div>
+                <dt>Scientific software</dt>
+                <dd>APBS, DelPhi, VMD</dd>
+              </div>
+              <div>
+                <dt>High-performance computing</dt>
+                <dd>Slurm-managed HPC clusters</dd>
+              </div>
+              <div>
+                <dt>Numerical methods</dt>
+                <dd>Finite differences, ADI, Matched Interface and Boundary (MIB), finite elements</dd>
+              </div>
+              <div>
+                <dt>Mathematical modeling</dt>
+                <dd>Implicit solvation and Poisson&ndash;Boltzmann models, compartmental ODE models, optimal
+                  control</dd>
+              </div>
+            </dl>
           </div>
-        </div>
-
         </div>
 
       </div>
     </section>
   </main>
+
+  <dialog class="lightbox" aria-label="Enlarged figure">
+    <button type="button" class="lightbox-close" aria-label="Close enlarged figure"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    <img class="lightbox-img" alt="" />
+    <p class="lightbox-caption"></p>
+  </dialog>
 
   <!-- BEGIN FOOTER: managed by scripts/build_partials.py — edit partials/footer.html instead -->
   <footer class="site-footer">
