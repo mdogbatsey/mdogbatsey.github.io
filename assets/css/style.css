@@ -572,7 +572,6 @@ html[data-theme="dark"] .hero-title {
   line-height: 1.75;
   color: var(--text-secondary);
   margin-bottom: 1.25rem;
-  max-width: 500px;
   animation: fadeUp 0.5s ease 0.16s both;
 }
 
@@ -1444,6 +1443,8 @@ html[data-theme="dark"] .pill:hover {
 
 .teaching-semester {
   width: 130px;
+  text-align: left;
+  vertical-align: middle;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
@@ -2001,6 +2002,16 @@ html[data-theme="dark"] .research-areas-list strong {
     order: -1;
   }
 
+  /* Stacked hero: center the text under the centered portrait */
+  .hero-inner > div:not(.hero-headshot-wrap) {
+    text-align: center;
+  }
+
+  .hero-meta {
+    padding-left: 0;
+    border-left: none;
+  }
+
   .hero-headshot {
     width: 200px;
     height: 200px;
@@ -2519,7 +2530,6 @@ html[data-theme="dark"] .display-title {
   font-style: italic;
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: 60ch;
   margin: 0;
 }
 
@@ -2669,7 +2679,6 @@ html[data-theme="dark"] .display-title {
 
 .research-section-lead {
   margin: 0;
-  max-width: 62ch;
   font-size: 0.95rem;
   color: var(--text-muted);
   line-height: 1.6;
