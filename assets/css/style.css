@@ -869,7 +869,8 @@ html[data-theme="dark"] .card:hover {
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
 }
 
-.card h3 {
+.card h3,
+.card .card-heading {
   font-family: var(--font-serif);
   font-size: 1.08rem;
   font-weight: 600;
@@ -879,7 +880,8 @@ html[data-theme="dark"] .card:hover {
   border-bottom: 1px solid var(--border);
 }
 
-html[data-theme="dark"] .card h3 {
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .card .card-heading {
   color: #e2e8f0;
   border-bottom-color: var(--border);
 }
@@ -1915,7 +1917,7 @@ html[data-theme="dark"] .focus-card:hover {
 
 .about-hero-content {
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
 }
 
 .about-title {
@@ -2677,7 +2679,8 @@ html[data-theme="dark"] .display-title {
 }
 
 /* Stronger card heading hierarchy */
-.card h3 {
+.card h3,
+.card .card-heading {
   font-size: 1.2rem;
 }
 
