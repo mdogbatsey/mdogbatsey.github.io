@@ -105,11 +105,24 @@
           </div>
         </div>
 
-        <!-- Current Projects -->
-        <h2 class="section-heading section-heading--spaced">Current Projects</h2>
+        <!-- Section jump links -->
+        <nav class="research-nav" aria-label="Research sections">
+          <a href="#solvation"><span class="index-num">01</span> Solvation &amp; Numerical Methods</a>
+          <a href="#epidemiology"><span class="index-num">02</span> Mathematical Epidemiology</a>
+          <a href="#tools"><span class="index-num">03</span> Computational Tools</a>
+        </nav>
 
-        <div class="home-grid">
-          <div class="card" style="height: 100%;">
+        <!-- 01 · Solvation & Numerical Methods -->
+        <div class="research-section" id="solvation">
+          <div class="research-section-head">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">Solvation &amp; Numerical Methods</h2>
+            <p class="research-section-lead">PDE solvers for biomolecular electrostatics: the models, the schemes
+              behind them, and what they produce.</p>
+          </div>
+
+        <div class="project-grid">
+          <div class="card">
             <h3>Biomolecular Solvation</h3>
             <p>Developing a <strong>Variational Implicit Solvation Model</strong> incorporating Size-Modified
               Poisson-Boltzmann (SMPB) theory, diffuse interface approaches, and ensemble averaged electrostatics for
@@ -130,7 +143,7 @@
             </p>
           </div>
 
-          <div class="card" style="height: 100%;">
+          <div class="card">
             <h3>High-Order Numerical Schemes</h3>
             <p>Developing robust solvers for interface problems and stiff systems, with focus on three-dimensional
               p-Laplace equations using finite difference methods, efficient ADI time-stepping for parabolic equations,
@@ -147,63 +160,9 @@
           </div>
         </div>
 
-        <div class="card" id="epidemiology" style="margin-top: 1.25rem;">
-          <h3>Mathematical Epidemiology &amp; Transmission Dynamics</h3>
-          <p>
-            I build and analyze <strong>nonlinear compartmental models</strong> of spread through a structured
-            population. The analysis follows a familiar course: positivity and boundedness of solutions, the
-            reproduction number from the <strong>next-generation matrix</strong>, then the disease-free and endemic
-            equilibria and their local and global stability, usually by Lyapunov arguments. I also check for
-            <strong>backward bifurcation</strong>, since where it occurs, pushing the reproduction number below one is
-            no longer enough to eliminate the disease. <strong>Optimal control</strong> and
-            <strong>cost-effectiveness analysis</strong> come last, to rank the candidate interventions.
-          </p>
 
-          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Methods</h4>
-          <div class="pill-row">
-            <span class="pill">Compartmental ODE Models</span>
-            <span class="pill">Next-Generation Matrix</span>
-            <span class="pill">Reproduction Number</span>
-            <span class="pill">Equilibrium &amp; Stability Analysis</span>
-            <span class="pill">Backward Bifurcation</span>
-            <span class="pill">Optimal Control</span>
-            <span class="pill">Cost-Effectiveness Analysis</span>
-            <span class="pill">Sensitivity Analysis</span>
-          </div>
-
-          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Related work</h4>
-          <ul class="simple-list" style="font-size: 0.88rem;">
-            <li>
-              <a href="publications.html#pub-fams23">Curtailing crime dynamics: A mathematical approach</a>
-            </li>
-            <li>
-              <a href="publications.html#pub-fear-submitted">Optimal Control and Cost-Effectiveness Analysis of
-                Fear in Crime Dynamics</a> &mdash; submitted (2026).
-            </li>
-          </ul>
-        </div>
-
-        <!-- Computational Tools -->
-        <div class="card">
-          <h3>Computational Tools</h3>
-          <div class="pill-row">
-            <span class="pill">FORTRAN</span>
-            <span class="pill">MATLAB</span>
-            <span class="pill">Python</span>
-            <span class="pill">R</span>
-            <span class="pill">APBS</span>
-            <span class="pill">DelPhi</span>
-            <span class="pill">VMD</span>
-            <span class="pill">HPC / Slurm</span>
-            <span class="pill">Finite Difference Methods</span>
-            <span class="pill">Variational Implicit Solvent Models</span>
-            <span class="pill">Matched Interface and Boundary</span>
-          </div>
-        </div>
-
-        <!-- Visualizations -->
-        <h2 class="section-heading section-heading--spaced">Selected Visualizations</h2>
-        <div class="image-grid">
+          <h3 class="figure-label">Selected visualizations</h3>
+          <div class="image-grid">
           <div class="image-card">
             <picture>
               <source srcset="assets/img/research/451c.webp" type="image/webp" />
@@ -246,6 +205,57 @@
                 style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
             </div>
           </div>
+          </div>
+        </div>
+
+        <!-- 02 · Mathematical Epidemiology -->
+        <div class="research-section" id="epidemiology">
+          <div class="research-section-head">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">Mathematical Epidemiology</h2>
+            <p class="research-section-lead">Compartmental models of transmission, their thresholds, and the cost of
+              controlling them.</p>
+          </div>
+
+        <div class="card">
+          <h3>Transmission Dynamics</h3>
+          <p>
+            I build and analyze <strong>nonlinear compartmental models</strong> of spread through a structured
+            population. The analysis follows a familiar course: positivity and boundedness of solutions, the
+            reproduction number from the <strong>next-generation matrix</strong>, then the disease-free and endemic
+            equilibria and their local and global stability, usually by Lyapunov arguments. I also check for
+            <strong>backward bifurcation</strong>, since where it occurs, pushing the reproduction number below one is
+            no longer enough to eliminate the disease. <strong>Optimal control</strong> and
+            <strong>cost-effectiveness analysis</strong> come last, to rank the candidate interventions.
+          </p>
+
+          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Methods</h4>
+          <div class="pill-row">
+            <span class="pill">Compartmental ODE Models</span>
+            <span class="pill">Next-Generation Matrix</span>
+            <span class="pill">Reproduction Number</span>
+            <span class="pill">Equilibrium &amp; Stability Analysis</span>
+            <span class="pill">Backward Bifurcation</span>
+            <span class="pill">Optimal Control</span>
+            <span class="pill">Cost-Effectiveness Analysis</span>
+            <span class="pill">Sensitivity Analysis</span>
+          </div>
+
+          <h4 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.95rem;">Related work</h4>
+          <ul class="simple-list" style="font-size: 0.88rem;">
+            <li>
+              <a href="publications.html#pub-fams23">Curtailing crime dynamics: A mathematical approach</a>
+            </li>
+            <li>
+              <a href="publications.html#pub-fear-submitted">Optimal Control and Cost-Effectiveness Analysis of
+                Fear in Crime Dynamics</a> &mdash; submitted (2026).
+            </li>
+          </ul>
+        </div>
+
+
+          <h3 class="figure-label">Selected visualizations</h3>
+          <div class="image-grid">
           <div class="image-card">
             <img src="assets/img/research/crime.svg" alt="Flow diagram of the crime dynamics model" width="800"
               height="600" loading="lazy" />
@@ -287,6 +297,33 @@
                 style="display:block;margin-top:0.4rem;font-size:0.8rem;">View paper →</a>
             </div>
           </div>
+          </div>
+
+        </div>
+
+        <!-- 03 · Computational Tools -->
+        <div class="research-section" id="tools">
+          <div class="research-section-head">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">Computational Tools</h2>
+          </div>
+        <div class="card">
+          <h3>Languages, Software &amp; Methods</h3>
+          <div class="pill-row">
+            <span class="pill">FORTRAN</span>
+            <span class="pill">MATLAB</span>
+            <span class="pill">Python</span>
+            <span class="pill">R</span>
+            <span class="pill">APBS</span>
+            <span class="pill">DelPhi</span>
+            <span class="pill">VMD</span>
+            <span class="pill">HPC / Slurm</span>
+            <span class="pill">Finite Difference Methods</span>
+            <span class="pill">Variational Implicit Solvent Models</span>
+            <span class="pill">Matched Interface and Boundary</span>
+          </div>
+        </div>
+
         </div>
 
       </div>

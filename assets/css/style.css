@@ -2703,3 +2703,86 @@ html[data-theme="dark"] .display-title {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   29. Research page — themed sections
+   ========================================= */
+.research-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.research-nav a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.research-section {
+  margin-top: 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.research-section-head {
+  margin-bottom: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.research-section-head .index-num {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.research-section-head .section-heading {
+  margin-bottom: 0.4rem;
+}
+
+.research-section-lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.project-grid .card {
+  margin-bottom: 0;
+}
+
+.figure-label {
+  margin: 2rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.research-section .image-grid {
+  margin-top: 0.9rem;
+}
+
